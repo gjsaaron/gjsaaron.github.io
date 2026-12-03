@@ -1205,3 +1205,178 @@ footer {
         font-size: 1.4rem;
     }
 }
+
+/* ════════════════════════════════════════════
+   QR HANG TAG — Scroll-Triggered Portfolio Tag
+   ════════════════════════════════════════════ */
+.qr-hang-wrap {
+    position: fixed;
+    top: var(--nav-h);
+    right: 2rem;
+    z-index: 450;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: top center;
+    transform: translateY(-130%) rotate(-4deg);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+        transform 0.7s cubic-bezier(0.22, 1.28, 0.36, 1),
+        opacity 0.35s ease;
+}
+
+.qr-hang-wrap.is-visible {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+    pointer-events: auto;
+    animation: qrTagSway 4.5s ease-in-out 0.7s infinite;
+}
+
+.qr-hang-wrap.is-dismissed {
+    transform: translateY(-130%) rotate(-4deg) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    animation: none !important;
+}
+
+.qr-hang-wrap:hover {
+    animation-play-state: paused;
+}
+
+@keyframes qrTagSway {
+    0%, 100% { transform: translateY(0) rotate(-1.2deg); }
+    50% { transform: translateY(0) rotate(1.2deg); }
+}
+
+.qr-hang-cord {
+    width: 1.5px;
+    height: 28px;
+    background: linear-gradient(to bottom, var(--accent), var(--border));
+    position: relative;
+}
+
+.qr-hang-tag {
+    position: relative;
+    width: 158px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.35rem 0.85rem 0.85rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.qr-hang-tag:hover {
+    border-color: var(--accent);
+    transform: translateY(3px);
+}
+
+.qr-hang-eyelet {
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 0 3px var(--surface);
+}
+
+.qr-hang-close {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text2);
+    font-size: 0.75rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.qr-hang-close:hover {
+    color: var(--accent);
+    border-color: var(--border);
+    background: var(--accent-bg);
+}
+
+.qr-hang-kicker {
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.55rem;
+}
+
+.qr-hang-frame {
+    background: #FFFFFF;
+    padding: 7px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    width: 122px;
+    height: 122px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qr-hang-frame img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+}
+
+.qr-hang-caption {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.78rem;
+    color: var(--text);
+    margin-top: 0.55rem;
+    line-height: 1.2;
+}
+
+.qr-hang-sub {
+    font-family: var(--mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text2);
+    margin-top: 0.2rem;
+}
+
+@media (max-width: 767px) {
+    .qr-hang-wrap {
+        right: 0.85rem;
+    }
+
+    .qr-hang-cord {
+        height: 18px;
+    }
+
+    .qr-hang-tag {
+        width: 132px;
+        padding: 1.15rem 0.65rem 0.65rem;
+    }
+
+    .qr-hang-frame {
+        width: 102px;
+        height: 102px;
+        padding: 5px;
+    }
+}

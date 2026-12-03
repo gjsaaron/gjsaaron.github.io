@@ -15,7 +15,7 @@
     rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
-  <link rel="stylesheet" href="assets/style/style.css?v=3">
+  <link rel="stylesheet" href="assets/style/style.css?v=4">
 
 </head>
 
@@ -51,6 +51,22 @@
       </div>
     </div>
   </header>
+
+  <!-- SCROLL-TRIGGERED QR HANG TAG -->
+  <aside class="qr-hang-wrap" id="qrHangTag" aria-label="Portfolio QR Code Hang Tag">
+    <div class="qr-hang-cord" aria-hidden="true"></div>
+    <div class="qr-hang-tag">
+      <span class="qr-hang-eyelet" aria-hidden="true"></span>
+      <button type="button" class="qr-hang-close" id="qrHangClose" aria-label="Hide QR tag" title="Hide QR tag">
+        <i class="bi bi-x"></i>
+      </button>
+      <div class="qr-hang-kicker">Scan to contact me</div>
+      <div class="qr-hang-frame">
+        <img id="qrHangImg" src="" alt="QR Code to email gjsaaron8@gmail.com" loading="lazy">
+      </div>
+      <div class="qr-hang-caption">Contact Me</div>
+    </div>
+  </aside>
 
   <section id="hero">
 
@@ -398,6 +414,36 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="assets/js/script.js"></script>
+  <script>
+    /* ── QR HANG TAG (goQR.me API + STICKY SCROLL REVEAL) ──────── */
+    (function () {
+      var hangTag = document.getElementById('qrHangTag');
+      var hangImg = document.getElementById('qrHangImg');
+      var hangClose = document.getElementById('qrHangClose');
+      if (!hangTag || !hangImg) return;
+
+      var targetUrl = 'mailto:gjsaaron8@gmail.com';
+
+      hangImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=160x160&ecc=M&data=' + encodeURIComponent(targetUrl);
+
+      function updateHangTag() {
+        if (hangTag.classList.contains('is-dismissed')) return;
+        if (window.scrollY > 160) {
+          hangTag.classList.add('is-visible');
+        }
+      }
+
+      window.addEventListener('scroll', updateHangTag, { passive: true });
+      updateHangTag();
+
+      if (hangClose) {
+        hangClose.addEventListener('click', function () {
+          hangTag.classList.add('is-dismissed');
+          hangTag.classList.remove('is-visible');
+        });
+      }
+    })();
+  </script>
 </body>
 
 </html>
