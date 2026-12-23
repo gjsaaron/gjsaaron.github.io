@@ -37,7 +37,7 @@
         requestAnimationFrame(animRing);
     })();
 
-    document.querySelectorAll('a, button, .skill-cell, .proj-card').forEach(function (el) {
+    document.querySelectorAll('a, button, .skill-cell, .proj-card, .video-card').forEach(function (el) {
         el.addEventListener('mouseenter', function () {
             cursorDot.style.width = '18px';
             cursorDot.style.height = '18px';
@@ -94,6 +94,99 @@
         a.addEventListener('click', function () {
             navItems.classList.remove('open');
         });
+    });
+
+    /* ── VIDEO EDITS FILTER & MODAL ────────────────────────────── */
+    var filterBtns = document.querySelectorAll('.video-filter-btn');
+    var videoCards = document.querySelectorAll('.video-card');
+
+    filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var filter = btn.getAttribute('data-filter');
+            filterBtns.forEach(function (b) {
+                b.classList.remove('active');
+            });
+            btn.classList.add('active');
+
+            videoCards.forEach(function (card) {
+                var cats = (card.getAttribute('data-category') || '').split(' ');
+                var show = filter === 'all' || cats.indexOf(filter) !== -1;
+                card.classList.toggle('is-hidden', !show);
+            });
+        });
+    });
+
+    var videoModal = document.getElementById('videoModal');
+    var videoModalBackdrop = document.getElementById('videoModalBackdrop');
+    var videoModalClose = document.getElementById('videoModalClose');
+    var videoModalPlayer = document.getElementById('videoModalPlayer');
+    var videoModalType = document.getElementById('videoModalType');
+    var videoModalTitle = document.getElementById('videoModalTitle');
+    var videoModalDesc = document.getElementById('videoModalDesc');
+    var videoModalTools = document.getElementById('videoModalTools');
+
+    function closeVideoModal() {
+        if (!videoModal) return;
+        videoModal.classList.remove('open');
+        videoModal.setAttribute('aria-hidden', 'true');
+        if (videoModalPlayer) videoModalPlayer.innerHTML = '';
+        document.body.style.overflow = '';
+    }
+
+    function openVideoModal(card) {
+        if (!videoModal || !videoModalPlayer) return;
+        var src = (card.getAttribute('data-video-src') || '').trim();
+        var title = card.getAttribute('data-title') || '';
+        var type = card.getAttribute('data-type') || '';
+        var desc = card.getAttribute('data-desc') || '';
+        var tools = (card.getAttribute('data-tools') || '').split(',').map(function (t) {
+            return t.trim();
+        }).filter(Boolean);
+
+        videoModalType.textContent = type;
+        videoModalTitle.textContent = title;
+        videoModalDesc.textContent = desc;
+        videoModalTools.innerHTML = tools.map(function (tool) {
+            return '<span class="stack-pill">' + tool + '</span>';
+        }).join('');
+
+        if (!src) {
+            videoModalPlayer.innerHTML =
+                '<div class="video-modal-placeholder">' +
+                '<i class="bi bi-film"></i>' +
+                '<p>Ready for your video file or embed URL.<br>Set <code>data-video-src</code> on this card in <code>index.html</code> (e.g. an <code>.mp4</code> path, YouTube embed, or Vimeo URL).</p>' +
+                '</div>';
+        } else if (/youtube\.com|youtu\.be|vimeo\.com|drive\.google\.com/i.test(src)) {
+            videoModalPlayer.innerHTML =
+                '<iframe src="' + src + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+        } else {
+            videoModalPlayer.innerHTML =
+                '<video src="' + src + '" controls autoplay playsinline></video>';
+        }
+
+        videoModal.classList.add('open');
+        videoModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    videoCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+            openVideoModal(card);
+        });
+        card.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openVideoModal(card);
+            }
+        });
+    });
+
+    if (videoModalClose) videoModalClose.addEventListener('click', closeVideoModal);
+    if (videoModalBackdrop) videoModalBackdrop.addEventListener('click', closeVideoModal);
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && videoModal && videoModal.classList.contains('open')) {
+            closeVideoModal();
+        }
     });
 
 })();
